@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Euly's Creation01 – Shop</title>
+  <meta name="description" content="Custom tumblers, sublimation mugs, shirts, balloons, jars, tote bags and more by Euly's Creation01." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="branding">
+        <img src="assets/logo.png" alt="Euly's Creation01 logo" class="logo" />
+        <div>
+          <h1>Euly's Creation01</h1>
+          <p class="tagline">Personalized Gifts • Prints • Apparel</p>
+        </div>
+      </div>
+      <button id="cartButton" class="cart-button" aria-label="Open cart">
+        🛒 <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Products</h2>
+      <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="cart-header">
+      <h3 id="cartTitle">Your Cart</h3>
+      <button id="closeCart" class="icon-button" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="totals"><span>Subtotal:</span> <strong id="cartSubtotal">J$0.00</strong></div>
+      <button id="checkoutButton" class="primary">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="checkoutModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="checkoutTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="checkoutTitle">Checkout</h3>
+        <button id="closeCheckout" class="icon-button" aria-label="Close checkout">✕</button>
+      </div>
+      <form id="checkoutForm" class="form-grid">
+        <label>
+          Full name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Phone (WhatsApp preferred)
+          <input type="tel" name="phone" required />
+        </label>
+        <label class="full">
+          Delivery method
+          <select name="delivery" required>
+            <option value="Pickup">Pickup</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Knutsford">Knutsford Express</option>
+          </select>
+        </label>
+        <label class="full">
+          Address / Pickup preference
+          <textarea name="address" rows="2" placeholder="e.g., Kingston pickup or delivery address"></textarea>
+        </label>
+        <label class="full">
+          Notes
+          <textarea name="notes" rows="3" placeholder="Any special requests or personalization details"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancelCheckout" class="secondary">Cancel</button>
+          <button type="submit" class="primary">Place order</button>
+        </div>
+      </form>
+      <div id="checkoutStatus" class="status" hidden></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>© <span id="year"></span> Euly's Creation01 • Prices in JMD</small>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
